@@ -36,3 +36,28 @@ void login()
      exit(0);
     }
 }
+void addCustomer()
+{
+    FILE *fp;
+    struct Customer c;
+
+    fp = fopen("customer.txt","a");
+
+    printf("\nEnter Customer ID: ");
+    scanf("%d",&c.id);
+
+    printf("Enter Name: ");
+    scanf("%s",c.name);
+
+    printf("Enter Phone: ");
+    scanf("%s",c.phone);
+
+    fprintf(fp,"%d %s %s\n",
+            c.id,
+            c.name,
+            c.phone);
+
+    fclose(fp);
+
+    printf("\nCustomer Added Successfully!\n");
+}
