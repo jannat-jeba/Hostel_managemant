@@ -52,10 +52,7 @@ void addCustomer()
     printf("Enter Phone: ");
     scanf("%s",c.phone);
 
-    fprintf(fp,"%d %s %s\n",
-            c.id,
-            c.name,
-            c.phone);
+    fprintf(fp,"%d %s %s\n", c.id, c.name,c.phone);
 
     fclose(fp);
 
@@ -77,15 +74,9 @@ void viewCustomers()
     printf("\nID\tNAME\tPHONE\n");
     printf("--------------------------------\n");
 
-    while(fscanf(fp,"%d %s %s",
-                 &c.id,
-                 c.name,
-                 c.phone) != EOF)
+    while(fscanf(fp,"%d %s %s",&c.id, c.name,c.phone) != EOF)
     {
-        printf("%d\t%s\t%s\n",
-                c.id,
-                c.name,
-                c.phone);
+        printf("%d\t%s\t%s\n", c.id, c.name,c.phone);
     }
 
     fclose(fp);
