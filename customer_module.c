@@ -118,3 +118,35 @@ void searchCustomer()
         printf("\nCustomer Not Found!\n");
     }
 }
+void updateCustomer()
+{
+    FILE *fp,*temp;
+    struct Customer c;
+    int id;
+    int found = 0;
+    printf("\nEnter Customer ID to Update: ");
+    scanf("%d",&id);
+    fp = fopen("customer.txt","r");
+    temp = fopen("temp.txt","w");
+    while(fscanf(fp,"%d %s %s", &c.id, c.name,c.phone)!=EOF)
+    {
+        if(c.id == id)
+        {
+            found = 1;
+            printf("New Name: ");
+            scanf("%s",c.name);
+            printf("New Phone: ");
+            scanf("%s",c.phone);
+        }
+
+        fprintf(temp,"%d %s %s\n", c.id, c.name, c.phone);
+    }
+    fclose(fp);
+    fclose(temp);
+    remove("customer.txt");
+    rename("temp.txt","customer.txt");
+    if(found)
+     printf("\nCustomer Updated Successfully!\n");
+    else
+     printf("\nCustomer Not Found!\n");
+}
