@@ -61,3 +61,32 @@ void addCustomer()
 
     printf("\nCustomer Added Successfully!\n");
 }
+void viewCustomers()
+{
+    FILE *fp;
+    struct Customer c;
+
+    fp = fopen("customer.txt","r");
+
+    if(fp == NULL)
+    {
+        printf("\nNo Customer Found!\n");
+        return;
+    }
+
+    printf("\nID\tNAME\tPHONE\n");
+    printf("--------------------------------\n");
+
+    while(fscanf(fp,"%d %s %s",
+                 &c.id,
+                 c.name,
+                 c.phone) != EOF)
+    {
+        printf("%d\t%s\t%s\n",
+                c.id,
+                c.name,
+                c.phone);
+    }
+
+    fclose(fp);
+}
