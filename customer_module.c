@@ -180,3 +180,40 @@ void deleteCustomer()
     else
         printf("\nCustomer Not Found!\n");
 }
+int main()
+{
+    int choice;
+while(1)
+    {
+    printf("\n1. Add Customer");
+    printf("\n2. View Customer");
+    printf("\n3. Search Customer");
+    printf("\n4. Update Customer");
+    printf("\n5. Delete Customer");
+    printf("\n6. Exit");
+
+    scanf("%d",&choice);
+switch(choice)
+{
+ case 1:
+    addCustomer();
+     break;
+ case 2:
+    viewCustomers();
+    break;
+  case 3:
+    searchCustomer();
+    break;
+ case 4:
+    updateCustomer();
+    break;
+ case 5:
+    deleteCustomer();
+    break;
+ case 6:
+     exit(0);
+    }
+    }
+
+    return 0;
+}
