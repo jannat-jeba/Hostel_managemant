@@ -81,3 +81,40 @@ void viewCustomers()
 
     fclose(fp);
 }
+void searchCustomer()
+{
+    FILE *fp;
+    struct Customer c;
+    int searchID;
+    int found = 0;
+
+    printf("\nEnter Customer ID: ");
+    scanf("%d",&searchID);
+
+    fp = fopen("customer.txt","r");
+
+    if(fp == NULL)
+    {
+        printf("\nFile Not Found!\n");
+        return;
+    }
+
+    while(fscanf(fp,"%d %s %s", &c.id, c.name, c.phone)!=EOF)
+    {
+        if(c.id == searchID)
+        {
+            printf("\nCustomer Found\n");
+            printf("ID    : %d\n",c.id);
+            printf("Name  : %s\n",c.name);
+            printf("Phone : %s\n",c.phone);
+            found = 1;
+            break;
+        }
+    }
+
+    fclose(fp);
+    if(found == 0)
+    {
+        printf("\nCustomer Not Found!\n");
+    }
+}
