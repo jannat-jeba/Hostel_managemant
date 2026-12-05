@@ -150,3 +150,33 @@ void updateCustomer()
     else
      printf("\nCustomer Not Found!\n");
 }
+void deleteCustomer()
+{
+    FILE *fp,*temp;
+    struct Customer c;
+    int id;
+    int found = 0;
+    printf("\nEnter Customer ID to Delete: ");
+    scanf("%d",&id);
+    fp = fopen("customer.txt","r");
+    temp = fopen("temp.txt","w");
+    while(fscanf(fp,"%d %s %s",&c.id, c.name, c.phone)!=EOF)
+    {
+        if(c.id == id)
+        {
+            found = 1;
+        }
+        else
+        {
+            fprintf(temp,"%d %s %s\n", c.id, c.name,c.phone);
+        }
+    }
+    fclose(fp);
+    fclose(temp);
+    remove("customer.txt");
+    rename("temp.txt","customer.txt");
+    if(found)
+        printf("\nCustomer Deleted Successfully!\n");
+    else
+        printf("\nCustomer Not Found!\n");
+}
